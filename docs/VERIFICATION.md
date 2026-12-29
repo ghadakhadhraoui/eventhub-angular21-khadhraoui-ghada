@@ -17,14 +17,14 @@ Implemented against all 15 questions of the professor's Angular 21 EventHub assi
 | 9 | Required routes and redirect | Implemented |
 | 10 | Router outlet, links and active navigation | Implemented |
 | 11 | Parameterized details and nonexistent ID handling | Implemented; ID lookup and browser tests passed |
-| 12 | Lazy About component via loadComponent() | Implemented; About opened successfully; Network inspection pending |
+| 12 | Lazy About component via loadComponent() | Passed: About opens, production emits a separate 1.63 kB chunk, and first navigation triggers deferred script requests (HTTP 200) |
 | 13 | Consistent desktop/mobile styling | Desktop and mobile verified; mobile has no horizontal overflow |
-| 14 | Manual browser cases | Core browser cases verified; deferred request and remaining cases pending |
-| 15 | README with requested documentation and 2–4 screenshots | README complete except genuine screenshots |
+| 14 | Manual browser cases | Core browser cases and deferred network loading verified; console caveat below |
+| 15 | README with requested documentation and 2–4 screenshots | README complete with four genuine application screenshots |
 
 ## Automated validation
 
-Node native test runner: 8 passed, 0 failed (dataset and images; all; category; empty; favorites; combined filter; valid ID; invalid/nonexistent ID). Angular strict compiler (`ngc -p tsconfig.app.json --noEmit`): passed. Production build: attempted, blocked by Windows EPERM during esbuild subprocess launch. This is an environment issue rather than evidence of an Angular compilation error.
+Node native test runner: 8 passed, 0 failed (dataset and images; all; category; empty; favorites; combined filter; valid ID; invalid/nonexistent ID). Angular strict compiler (`ngc -p tsconfig.app.json --noEmit`): passed. Production build: passed in 6.714 seconds. The production bundle is 266.76 kB with separate About lazy chunk, 1.63 kB.
 
 ## Live browser verification (port 4300)
 
@@ -41,23 +41,19 @@ Node native test runner: 8 passed, 0 failed (dataset and images; all; category; 
 | Header links | Passed: active catalog shown on screenshot; About navigation works |
 | /unknown | Passed: 404 and return link |
 | /about | Passed: author and project information |
-| First /about navigation | Network inspection pending; code uses loadComponent |
+| First /about navigation | Passed: Chrome DevTools Network showed deferred script requests with HTTP 200 on the first About navigation; build also emits a separate lazy chunk |
 | Desktop and mobile | Passed: mobile viewport 390 x 844, document width equals scroll width (375 px with scrollbar) |
-| Browser console | No errors returned by inspected browser logs |
+| Browser console | Initial browser log inspection returned no errors. A later native Chrome session showed one asynchronous message-channel error without an observed Angular stack; its source was not confirmed. |
 
-## Screenshots to save
+## Screenshots
 
-Save real screen captures as docs/catalog.png, docs/favorites.png, docs/details.png and docs/mobile.png and add relative links to README.md.
+Four genuine captures are saved in this directory and linked from the README: catalog.png, favorites.png, details.png and mobile.png.
 
 ## Git submission
 
 - Git initialized with main branch.
 - Generated .gitignore retained; node_modules excluded.
 - package.json and package-lock.json present; source and image assets present.
-- Three milestone commits could not be created because .git/index.lock is protected in this workspace. Do not claim they exist.
-- The author signed in as ghadakhadhraoui; a public empty repository was created and verified at https://github.com/ghadakhadhraoui/eventhub-angular21-khadhraoui-ghada. No source has been pushed yet.
-- Final publication, access to instructor and commit history remain pending.
-
-
-
-
+- Three meaningful commits were recorded in the author's terminal and verified remotely: 53e89ee (configuration), 2a40cd8 (mini project), 92321ae (tests/documentation). They were recorded after implementation because .git was protected during development.
+- The public repository https://github.com/ghadakhadhraoui/eventhub-angular21-khadhraoui-ghada contains the pushed source code on main. Remote commit SHAs and route source were verified.
+- The source push is complete. This final documentation revision adds the browser verification and four application screenshots.
