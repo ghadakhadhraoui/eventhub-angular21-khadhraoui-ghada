@@ -60,7 +60,7 @@ src/app/
   app.routes.ts
 public/assets/       Local event illustrations
 tests/               Automated logic and dataset tests
-docs/                Manual verification and screenshot checklist
+docs/                Manual verification and application screenshots
 ```
 
 - **App:** root shell containing Header and the router outlet.
@@ -98,16 +98,27 @@ docs/                Manual verification and screenshot checklist
 - Dependencies installed locally from the offline cache (407 packages).
 - Angular strict TypeScript and template compiler: **passed**.
 - Native Node automated tests: **8 passed, 0 failed**.
-- Development server: confirmed running at http://localhost:4300/events after the author launched it in a normal terminal. Production build remains unverified because the restricted execution environment denied esbuild subprocess creation (EPERM).
-- Live browser verification passed: six event cards, root redirect, Workshop filter (two cards), Sport filter (one card), favorites counter and filtering, empty state, detail navigation, invalid/nonexistent IDs, About, custom 404, and mobile layout without horizontal overflow. No console errors were returned by the browser log inspection. Deferred network request inspection remains pending.
-- Git initialization succeeded, but creating commits was denied by the protected .git directory. The public [GitHub repository](https://github.com/ghadakhadhraoui/eventhub-angular21-khadhraoui-ghada) has been created under the author's confirmed account. The local Git commits and source push remain pending.
+- Development server: confirmed running at http://localhost:4300/events. Production build: **passed** (266.76 kB initial bundle; separate About chunk 1.63 kB).
+- Live browser verification passed: six event cards, root redirect, Workshop filter (two cards), Sport filter (one card), favorites counter and filtering, empty state, detail navigation, invalid/nonexistent IDs, About, custom 404, and mobile layout without horizontal overflow. The first About navigation also triggered deferred script requests (HTTP 200), verified in Chrome DevTools. The initial browser log inspection returned no errors; a later Chrome session showed one asynchronous message-channel error with no observed Angular stack.
+- Three Git commits and the source push to the public [GitHub repository](https://github.com/ghadakhadhraoui/eventhub-angular21-khadhraoui-ghada) were confirmed, including the main implementation commit named `mini project`.
 
 See [verification checklist](docs/VERIFICATION.md) for all 15 requirements and manual cases.
-
 ## Screenshots
 
-The app has been inspected on desktop and at a mobile viewport. Saving the genuine screenshots to this repository remains pending. Capture the catalog, filtered/favorites view, details page, and mobile view after starting the app, then add them to this section using relative paths. No fabricated screenshots are included.
+Real captures of the running application at port 4300:
 
+### Event catalog
 
+![Event catalog with six events and category filters](docs/catalog.png)
 
+### Event details
 
+![TypeScript Workshop event details](docs/details.png)
+
+### Favorites
+
+![Favorites-only view](docs/favorites.png)
+
+### Mobile layout
+
+<img src="docs/mobile.png" width="390" alt="Responsive EventHub catalog on a mobile viewport">
