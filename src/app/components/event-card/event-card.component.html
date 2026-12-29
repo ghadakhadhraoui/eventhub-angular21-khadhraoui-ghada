@@ -1,0 +1,21 @@
+<article class="card">
+  <div class="image-wrap">
+    <img [src]="event().imageUrl" [alt]="event().title + ' illustration'" width="640" height="360">
+    <span class="category">{{ event().category }}</span>
+  </div>
+  <div class="card-body">
+    <p class="date">{{ event().date | date:'EEE, MMM d · h:mm a' }}</p>
+    <h2>{{ event().title }}</h2>
+    <p class="place">{{ event().place }}</p>
+    <div class="actions">
+      <span class="price">
+        @if (event().price === 0) { Free } @else { {{ event().price | currency:'TND':'code':'1.0-0' }} }
+      </span>
+      <button class="favorite" [class.active]="favorite()" [attr.aria-pressed]="favorite()" (click)="favoriteToggled.emit(event().id)">
+        @if (favorite()) { ♥ Remove from favorites } @else { ♡ Add to favorites }
+      </button>
+    </div>
+    <a class="details" [routerLink]="['/events', event().id]">View details <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+

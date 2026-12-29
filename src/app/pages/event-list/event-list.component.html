@@ -1,0 +1,29 @@
+<main class="container catalog">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Your campus, connected.</p>
+      <h1>Discover your next<br class="desktop-break"> great <span>experience.</span></h1>
+      <p>Find workshops, talks, sports and more. Explore student events and save the ones you love.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true"><span>✳</span><i></i><b></b></div>
+  </section>
+  <section aria-labelledby="catalog-heading" class="event-section">
+    <div class="section-heading">
+      <div><h2 id="catalog-heading">Upcoming events</h2><p aria-live="polite">{{ filteredEvents().length }} {{ filteredEvents().length === 1 ? 'event' : 'events' }} available</p></div>
+      <button class="saved" [class.selected]="favoritesOnly()" [attr.aria-pressed]="favoritesOnly()" (click)="toggleFavoritesOnly()">♥ Favorites <span>{{ favoriteCount() }}</span></button>
+    </div>
+    <div class="filters" aria-label="Filter events by category">
+      @for (category of categories(); track category) {
+        <button [class.selected]="selectedCategory() === category" [attr.aria-pressed]="selectedCategory() === category" (click)="selectCategory(category)">{{ category }}</button>
+      }
+    </div>
+    <div class="event-grid">
+      @for (event of filteredEvents(); track event.id) {
+        <app-event-card [event]="event" [favorite]="favorites().includes(event.id)" (favoriteToggled)="toggleFavorite($event)" />
+      } @empty {
+        <div class="empty"><span aria-hidden="true">♡</span><h3>No events available</h3><p>Try another category or turn off the favorites filter.</p><button class="primary" (click)="resetFilters()">Show all events</button></div>
+      }
+    </div>
+  </section>
+</main>
+

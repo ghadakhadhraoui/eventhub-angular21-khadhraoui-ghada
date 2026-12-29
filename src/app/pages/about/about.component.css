@@ -1,0 +1,2 @@
+.about{padding-top:42px;padding-bottom:42px}.about section{max-width:760px;background:white;border:1px solid var(--line);border-radius:20px;padding:42px}.kicker{color:var(--accent);font-weight:750;font-size:14px}.about h1{font-size:clamp(32px,5vw,48px);line-height:1.1;letter-spacing:-1.5px;margin:14px 0 24px}.about p:not(.kicker){color:var(--muted);font-size:17px;line-height:1.7}.about .primary{margin-top:12px}@media(max-width:600px){.about section{padding:24px}}
+

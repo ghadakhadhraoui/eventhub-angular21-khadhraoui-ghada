@@ -1,0 +1,22 @@
+<main class="container detail">
+  <a class="back-link" routerLink="/events">← Back to events</a>
+  @if (event(); as item) {
+    <article class="detail-card">
+      <img [src]="item.imageUrl" [alt]="item.title + ' illustration'">
+      <div class="detail-body">
+        <span class="tag">{{ item.category }}</span>
+        <h1>{{ item.title }}</h1>
+        <p class="description">{{ item.description }}</p>
+        <dl>
+          <div><dt>Date & time</dt><dd>{{ item.date | date:'fullDate' }} · {{ item.date | date:'shortTime' }}</dd></div>
+          <div><dt>Location</dt><dd>{{ item.place }}</dd></div>
+          <div><dt>Entry price</dt><dd>@if (item.price === 0) { Free } @else { {{ item.price | currency:'TND':'code':'1.0-0' }} }</dd></div>
+        </dl>
+        <a routerLink="/events" class="primary">Return to event catalog</a>
+      </div>
+    </article>
+  } @else {
+    <section class="message"><h1>Event not found</h1><p>This event does not exist or the link is invalid.</p><a routerLink="/events" class="primary">Return to event catalog</a></section>
+  }
+</main>
+
